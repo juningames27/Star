@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Especial</title>
+
+  <style>
+    @font-face {
+      font-family: 'Bryndan Write';
+      src: local('Bryndan Write');
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      overflow: hidden;
+      font-family: 'Bryndan Write', cursive, Arial, sans-serif;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* FUNDO ESTRELADO */
+    .stars, .stars2, .stars3 {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      z-index: 0;
+    }
+
+    .stars::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      box-shadow:
+        50px 80px white, 120px 200px white, 300px 150px white, 500px 400px white,
+        700px 250px white, 900px 600px white, 1100px 300px white, 1300px 500px white,
+        200px 600px white, 400px 700px white;
+      animation: moveStars 120s linear infinite;
+    }
+
+    .stars2::after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      box-shadow:
+        100px 300px white, 250px 100px white, 450px 500px white, 650px 200px white,
+        850px 650px white;
+      animation: moveStars 160s linear infinite;
+    }
+
+    .stars3::after {
+      content: "";
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      background: white;
+      box-shadow:
+        80px 120px white, 220px 320px white, 360px 220px white, 520px 620px white;
+      animation: moveStars 200s linear infinite;
+    }
+
+    @keyframes moveStars {
+      from { transform: translateY(0); }
+      to { transform: translateY(-1000px); }
+    }
+
+    /* CONTAINER TEXTO */
+    .message-container {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      text-align: center;
+      font-size: 22px;
+      line-height: 1.7;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 25px rgba(255,255,255,0.15);
+    }
+
+    /* BOTÃO REDONDO */
+    .botao-estrelas {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: none;
+      background: white;
+      color: black;
+      font-size: 28px;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+      transition: 0.25s;
+    }
+
+    .botao-estrelas:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 35px rgba(255,255,255,0.9);
+    }
+
+    /* ESTRELAS PNG CAINDO */
+    .falling-star {
+      position: fixed;
+      top: -50px;
+      width: 40px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.9;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+
+  <div class="message-container">
+
+      <p>
+      Enfim, você é muito especial para mim.
+      Nunca vou te esquecer.
+      Obrigado por ter deixado eu te amar.
+      Mesmo quando eu decidi que a gente deveria parar, eu ainda estava te amando e nunca deixei de amar,
+      porque você é muito especial e está no meu coração.                              
+      </p>
+      <p>
+        Obrigado, eu te amo⭐.
+      </p>
+
+  </div>
+
+  <!-- BOTÃO REDONDO -->
+  <button class="botao-estrelas" onclick="chuvaDeEstrelasPNG()">✨</button>
+
+  <script>
+    function chuvaDeEstrelasPNG(duracao = 5000) {
+
+      const intervalo = setInterval(() => {
+
+        const estrela = document.createElement("img");
+        estrela.src = "estrela-caindo.png";
+        estrela.className = "falling-star";
+
+        estrela.style.left = Math.random() * window.innerWidth + "px";
+        estrela.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        estrela.style.width = (Math.random() * 20 + 25) + "px";
+
+        document.body.appendChild(estrela);
+
+        setTimeout(() => {
+          estrela.remove();
+        }, 6000);
+
+      }, 120);
+
+      setTimeout(() => {
+        clearInterval(intervalo);
+      }, duracao);
+    }
+  </script>
+
+</body>
+</html>

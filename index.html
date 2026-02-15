@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qual a senha?</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: black;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><polygon points='60,5 75,45 115,45 82,70 95,110 60,85 25,110 38,70 5,45 45,45' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round' stroke-dasharray='3,3'/></svg>");
+      background-size: 120px 120px;
+      opacity: 0.6;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      background: rgba(20, 20, 20, 0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 40px 32px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.15);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .hint {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: white;
+      color: black;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .error {
+      margin-top: 12px;
+      color: #ff6b6b;
+      font-size: 13px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+
+  <div class="login-container">
+    <h1>Qual a senha?</h1>
+
+    <div class="hint">
+      dica: brilho como vagalume, não sou lâmpada nem farol mas enfeito suas noites
+    </div>
+
+    <input type="text" id="password" placeholder="Digite sua resposta..." />
+
+    <button onclick="checkPassword()">Entrar</button>
+
+    <div class="error" id="error">Senha incorreta. Tente novamente.</div>
+  </div>
+
+<script>
+  function checkPassword() {
+    const input = document.getElementById('password').value.toLowerCase().trim();
+    const error = document.getElementById('error');
+
+    if (input === 'estrela' || input === 'ana') {
+
+      const som = new Audio();
+      som.src = "blim.mp3";
+      som.volume = 1;
+
+      som.play().then(() => {
+        // depois que o som iniciar, redireciona
+        setTimeout(() => {
+          window.location.href = "mensagem.html";
+        }, 1200);
+      }).catch(() => {
+        // se o navegador bloquear o som, redireciona normal
+        window.location.href = "mensagem.html";
+      });
+
+    } else {
+      error.style.display = 'block';
+    }
+  }
+</script>
+
+
+</body>
+</html>
